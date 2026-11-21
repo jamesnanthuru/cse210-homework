@@ -31,4 +31,3 @@ class Program
         Console.WriteLine(order2.GetPackingLabel());
         Console.WriteLine($"Total Cost: ${order2.GetTotalCost()}\n");
     }
-}
