@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks; 
 
 public class ListingActivity : Activity
 {
@@ -39,10 +40,29 @@ public class ListingActivity : Activity
         while (DateTime.Now < endTime)
         {
             Console.Write("> ");
-            string item = Console.ReadLine();
-            if (!string.IsNullOrWhiteSpace(item))
+            
+            // Calculate how much time is left in milliseconds
+            int timeLeftMs = (int)(endTime - DateTime.Now).TotalMilliseconds;
+            
+            if (timeLeftMs > 0)
             {
-                _count++;
+                // Run Console.ReadLine in the background
+                Task<string> inputTask = Task.Run(() => Console.ReadLine());
+                
+                // Wait for the user to press Enter, BUT only up to the time limit
+                if (inputTask.Wait(timeLeftMs))
+                {
+                    string item = inputTask.Result;
+                    if (!string.IsNullOrWhiteSpace(item))
+                    {
+                        _count++;
+                    }
+                }
+                else
+                {
+                    // Time ran out while waiting for input
+                    break; 
+                }
             }
         }
 
