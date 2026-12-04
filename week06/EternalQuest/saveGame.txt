@@ -1,0 +1,5 @@
+1000
+SimpleGoal:Run a Marathon,Run 42km without stopping,1000,True
+EternalGoal:Read Scriptures,Daily scripture study,100
+ChecklistGoal:Attend Temple,,50,50,3,1
+NegativeGoal:Eat Junk Food,Avoid fast food this week,150
