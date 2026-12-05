@@ -179,7 +179,8 @@ public class GoalManager
 
                 if (type == "SimpleGoal")
                 {
-                    SimpleGoal sg = new SimpleGoal(details[0], details[1], int.Parse(details[2]));
+                    // Fixed here to include save and loading of simple goals by parsing details[3] to restore the True/False status
+                    SimpleGoal sg = new SimpleGoal(details[0], details[1], int.Parse(details[2]), bool.Parse(details[3]));
                     _goals.Add(sg);
                 }
                 else if (type == "EternalGoal")
@@ -189,7 +190,6 @@ public class GoalManager
                 else if (type == "ChecklistGoal")
                 {
                     ChecklistGoal cg = new ChecklistGoal(details[0], details[1], int.Parse(details[2]), int.Parse(details[4]), int.Parse(details[3]));
-                    // Since amount completed is private, we need to record the event enough times to catch it up
                     int amountCompleted = int.Parse(details[5]);
                     for(int j = 0; j < amountCompleted; j++) cg.RecordEvent();
                     _goals.Add(cg);
